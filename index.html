@@ -1,188 +1,191 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GROVIA | Everyday Essentials</title>
+<title>GROVIA | Your Local Grocery Store</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fffaf0;color:#183c2d}
-header{background:#174d36;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
-nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
-.hero{padding:75px 8%;background:linear-gradient(110deg,#e4efdf,#fff3d4);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.hero h1{font-size:48px;margin-bottom:10px}
-.hero p{font-size:18px}
-button{background:#174d36;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer}
-button:hover{background:#28734d}
-section{padding:35px 6%}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
-.category,.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #00000012;text-align:center}
-.card img{width:100%;height:130px;object-fit:contain}
-.card h3{font-size:16px}
-.price{font-weight:bold;color:#174d36}
-input,select{padding:12px;border:1px solid #ccc;border-radius:7px;margin:5px;max-width:100%}
-footer{background:#174d36;color:white;text-align:center;padding:30px}
-#admin{display:none;background:#edf5ed;padding:25px}
-#cart{background:#fff3d4;padding:15px;margin:20px 6%;border-radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#faf9f3;color:#203b2c}
+header{background:#fff;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid #e9e8df}
+.logo{font-size:27px;font-weight:800;color:#23583b;letter-spacing:-1px}
+.logo span{color:#8aaa65}
+nav{display:flex;gap:25px}
+nav a{color:#34543d;text-decoration:none;font-size:14px;font-weight:600}
+.cart{background:#23583b;color:white;border:0;padding:12px 18px;border-radius:25px;cursor:pointer}
+.hero{margin:25px auto;width:90%;min-height:370px;border-radius:20px;background:linear-gradient(110deg,#e7efdc,#f1ead5);display:flex;align-items:center;justify-content:space-around;padding:35px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,65px);line-height:1.12}
+.hero h1 em{color:#668b48}
+.hero p{margin:17px 0;line-height:1.8;color:#647361;max-width:400px}
+.shopbtn{background:#23583b;color:white;padding:14px 23px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero-art{font-size:130px;filter:drop-shadow(0 15px 10px #66764c40)}
+.features{display:flex;justify-content:space-around;padding:25px 5%;background:white;margin:20px 5%;border-radius:12px;font-size:13px;font-weight:700}
+.shop{width:90%;margin:65px auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h2{font-family:'Playfair Display',serif;font-size:35px}
+.search{padding:12px;border:1px solid #ddd;border-radius:8px;min-width:220px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{padding:10px 17px;border:1px solid #dce3d5;background:white;border-radius:25px;cursor:pointer;color:#31543c}
+.categories button.active{background:#23583b;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:white;border:1px solid #ecebe3;border-radius:13px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #294a2415}
+.card img{width:100%;height:190px;object-fit:cover;background:#eee}
+.info{padding:15px}
+.info small{color:#83917b}
+.info h3{margin:7px 0 13px;font-size:16px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.bottom b{color:#24583b}
+.add{border:0;background:#e9f0e2;color:#28563a;padding:9px 12px;border-radius:7px;font-weight:700;cursor:pointer}
+.about{background:#eaf0e3;padding:55px 8%;text-align:center;margin-top:65px}
+.about p{max-width:600px;margin:15px auto;line-height:1.8;color:#637360}
+footer{padding:28px;text-align:center;background:#fff;color:#71806f;font-size:13px}
+.drawer{position:fixed;right:-450px;top:0;height:100%;width:min(420px,100%);background:white;z-index:10;padding:25px;transition:.3s;overflow:auto;box-shadow:-10px 0 30px #0001}
+.drawer.open{right:0}
+.close{float:right;border:0;background:#eee;border-radius:50%;padding:8px 12px;cursor:pointer}
+.cartitem{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #eee}
+.qty button{padding:3px 9px;margin:5px;border:0;background:#eaf0e3;cursor:pointer}
+.checkout{width:100%;margin-top:20px;padding:14px;background:#23583b;color:white;border:0;border-radius:8px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;place-items:center;padding:15px}
+.modal.open{display:grid}
+.modalbox{background:white;border-radius:15px;padding:25px;width:min(430px,100%);max-height:90vh;overflow:auto}
+.modalbox input,.modalbox textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ddd;border-radius:7px;font:inherit}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.hero-art{font-size:90px}}
+@media(max-width:600px){nav{gap:10px}nav a{font-size:11px}.hero{padding:28px 20px}.hero-art{font-size:65px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:140px}.info{padding:10px}.bottom{flex-wrap:wrap}.features{flex-wrap:wrap;gap:15px;font-size:11px}.heading h2{font-size:28px}.search{width:100%}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🌿 GROVIA</div>
+<div class="logo">✳ GROVIA</div>
 <nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
+<a href="#home">Home</a>
 <a href="#shop">Shop</a>
-<a href="#cart">Cart 🛒</a>
-<a href="#admin">Shopkeeper</a>
+<a href="#about">About</a>
 </nav>
+<button class="cart" onclick="openCart()">Basket (<span id="count">0</span>)</button>
 </header>
 
-<div class="hero">
+<section class="hero" id="home">
 <div>
-<h1>Freshness at<br>Your Fingertips</h1>
-<p>Your Everyday Essentials, Reimagined.</p>
-<p>Discover groceries, pulses, spices and daily essentials.</p>
-<button onclick="document.getElementById('shop').scrollIntoView()">Shop Now →</button>
+<small>YOUR NEIGHBOURHOOD GROCERY STORE</small>
+<h1>Fresh finds.<br><em>Closer to home.</em></h1>
+<p>Everyday groceries from your trusted local shop. Discover your essentials and order in a few simple taps.</p>
+<button class="shopbtn" onclick="document.getElementById('shop').scrollIntoView()">Explore groceries ↗</button>
 </div>
-<div style="font-size:110px">🛒🥬</div>
-</div>
-
-<section id="categories">
-<h2>Shop by Category</h2>
-<div class="categories">
-<div class="category">🌾<h3>Sugar & Grains</h3></div>
-<div class="category">🥜<h3>Pulses & Lentils</h3></div>
-<div class="category">🍚<h3>Ready Mix Powders</h3></div>
-<div class="category">🥨<h3>Papads</h3></div>
-<div class="category">🪥<h3>Personal Care</h3></div>
-</div>
+<div class="hero-art">🥬🥕🍅</div>
 </section>
 
-<section id="shop">
-<h2>Explore Our Products</h2>
-<input id="search" placeholder="Search groceries..." oninput="render()">
-<select id="filter" onchange="render()">
-<option value="">All Categories</option>
-<option>Sugar & Grains</option>
-<option>Pulses & Lentils</option>
-<option>Ready Mix Powders</option>
-<option>Papads</option>
-<option>Personal Care</option>
-</select>
-<div class="products" id="products"></div>
+<div class="features">
+<span>✳ Shop local</span>
+<span>✳ Easy ordering</span>
+<span>✳ Everyday essentials</span>
+<span>✳ Clear pricing</span>
+</div>
+
+<section class="shop" id="shop">
+<div class="heading">
+<div><small>THE DAILY GOOD STUFF</small><h2>Explore groceries</h2></div>
+<input class="search" id="search" placeholder="Search products..." oninput="render()">
+</div>
+<div class="categories" id="categories"></div>
+<div class="grid" id="products"></div>
 </section>
 
-<div id="cart">
-<h2>🛒 Your Shopping Cart</h2>
-<div id="cartitems">Your cart is empty</div>
+<section class="about" id="about">
+<small>ABOUT GROVIA</small>
+<h2>Your local shop, one tap away.</h2>
+<p>GROVIA connects neighbourhood grocery stores with customers through a simple digital shopping experience. Scan, explore, order and shop local.</p>
+</section>
+
+<footer>© 2026 GROVIA · Good things from your local store.</footer>
+
+<aside class="drawer" id="drawer">
+<button class="close" onclick="closeCart()">✕</button>
+<h2>Your basket</h2>
+<div id="cartItems"></div>
 <h3 id="total">Total: ₹0</h3>
-<button onclick="alert('Checkout will be enabled after backend integration')">Proceed to Checkout</button>
+<button class="checkout" onclick="showCheckout()">Continue to order</button>
+</aside>
+
+<div class="modal" id="checkoutModal">
+<div class="modalbox">
+<button class="close" onclick="closeCheckout()">✕</button>
+<h2>Place your order</h2>
+<form id="orderForm">
+<label>Your name</label>
+<input id="customer" required placeholder="Enter your name">
+<label>Phone number</label>
+<input id="phone" required pattern="[0-9+ -]{10,16}" placeholder="Mobile number">
+<label>Delivery address / Pickup</label>
+<textarea id="address" required placeholder="Enter address or store pickup"></textarea>
+<button class="checkout" type="submit">Send order on WhatsApp</button>
+</form>
 </div>
-
-<section>
-<h2>3D Shopping Experience</h2>
-<p>Explore interactive product viewing as our 3D collection grows.</p>
-<p>✨ 3D product experiences coming soon!</p>
-</section>
-
-<section>
-<h2>Smart Product Scanner</h2>
-<p>Scan product barcodes to find products quickly.</p>
-<button onclick="alert('Camera scanning will be enabled in the next development phase')">📷 Scan Product</button>
-</section>
-
-<section id="admin">
-<h2>🏪 GROVIA Shopkeeper Dashboard</h2>
-<p>Manage your grocery catalogue.</p>
-<input id="newname" placeholder="Product name">
-<input id="newprice" type="number" placeholder="Price in ₹">
-<select id="newcategory">
-<option>Sugar & Grains</option>
-<option>Pulses & Lentils</option>
-<option>Ready Mix Powders</option>
-<option>Papads</option>
-<option>Personal Care</option>
-</select>
-<button onclick="addProduct()">Add Product</button>
-<p>Note: This is a demonstration dashboard. Secure shopkeeper authentication and shared database synchronization will be added later.</p>
-</section>
-
-<footer>
-<h2>🌿 GROVIA</h2>
-<p>Your Everyday Essentials, Reimagined.</p>
-<p>© 2026 GROVIA. All Rights Reserved.</p>
-</footer>
+</div>
 
 <script>
-const initial=[
-["Sugar","Sugar & Grains"],["Jaggery","Sugar & Grains"],
-["Maida","Sugar & Grains"],["Rava","Sugar & Grains"],
-["Bansi Rava","Sugar & Grains"],["Shavige","Sugar & Grains"],
-["Avalakki Thick","Sugar & Grains"],
-["Bengal Gram (Kadle)","Pulses & Lentils"],
-["Peanut","Pulses & Lentils"],["Chana Dal","Pulses & Lentils"],
-["Chana","Pulses & Lentils"],["Moong Dal","Pulses & Lentils"],
-["Moong","Pulses & Lentils"],["Toor Dal","Pulses & Lentils"],
-["Urad Dal (Uddina Bele)","Pulses & Lentils"],
-["Black Gram (Uddina Kalu)","Pulses & Lentils"],
-["Masoor Dal","Pulses & Lentils"],["Green Pea","Pulses & Lentils"],
-["White Chana (Kabul Chana)","Pulses & Lentils"],
-["Puliogare Powder","Ready Mix Powders"],
-["Vangi Bhath Masala","Ready Mix Powders"],
-["Bisibele Bhath Masala","Ready Mix Powders"],
-["Lemon Rice Powder","Ready Mix Powders"],
-["Hullikal Happala","Papads"],
-["Uddinakal Happala","Papads"],["Rice Papad","Papads"],
-["Colgate Brush","Personal Care"],
-["Colgate Toothpaste","Personal Care"],
-["Colgate Powder","Personal Care"],
-["Colgate Soft Brush","Personal Care"],
-["Dabur Red Toothpaste","Personal Care"],
-["Dant Kanti Toothpaste","Personal Care"],
-["Sensodyne Toothpaste","Personal Care"]
+const items=[
+["Sugar","Sugar & Grains",42,"kg","https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500"],
+["Jaggery","Sugar & Grains",58,"kg","https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500"],
+["Rice","Rice & Cereals",65,"kg","https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"],
+["Wheat Flour","Flour & Grains",48,"kg","https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=500"],
+["Rava","Flour & Grains",54,"kg","https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500"],
+["Toor Dal","Pulses & Lentils",128,"kg","https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500"],
+["Moong Dal","Pulses & Lentils",110,"kg","https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500"],
+["Peanuts","Pulses & Lentils",110,"kg","https://images.unsplash.com/photo-1567892737950-30c4db37cd89?w=500"],
+["Chana Dal","Pulses & Lentils",96,"kg","https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500"],
+["Green Gram","Pulses & Lentils",105,"kg","https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500"],
+["Shavige","Ready Mix & Pasta",70,"pack","https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=500"],
+["Avalakki","Rice & Cereals",55,"kg","https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"]
 ];
-
-let products=initial.map((p,i)=>({
-id:i,name:p[0],category:p[1],price:0
-}));
-let cart=[];
-
+let cart={},category="All";
+const cats=["All",...new Set(items.map(x=>x[1]))];
+function renderCategories(){
+document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
 function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let f=document.getElementById('filter').value;
-document.getElementById('products').innerHTML=products
-.filter(p=>p.name.toLowerCase().includes(q)&&(!f||p.category===f))
-.map(p=>`<div class="card">
-<div style="font-size:65px">🛍️</div>
-<h3>${p.name}</h3>
-<p>${p.category}</p>
-<p class="price">${p.price? '₹'+p.price:'Price to be updated'}</p>
-<button onclick="addCart(${p.id})">Add to Cart</button>
-</div>`).join('');
+const q=document.getElementById("search").value.toLowerCase();
+const filtered=items.filter(x=>(category==="All"||x[1]===category)&&x[0].toLowerCase().includes(q));
+document.getElementById("products").innerHTML=filtered.map(x=>`
+<article class="card">
+<img src="${x[4]}" alt="${x[0]}" loading="lazy">
+<div class="info"><small>${x[1]}</small><h3>${x[0]}</h3>
+<div class="bottom"><b>₹${x[2]} / ${x[3]}</b>
+<button class="add" onclick="add('${x[0]}')">Add +</button></div></div></article>`).join("");
 }
-function addCart(id){
-let p=products.find(x=>x.id===id);
-cart.push(p);
-showCart();
+function setCategory(c){category=c;renderCategories();render()}
+function add(name){cart[name]=(cart[name]||0)+1;update();alert(name+" added to basket")}
+function update(){
+let count=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById("count").textContent=count;
+let total=0;
+document.getElementById("cartItems").innerHTML=Object.entries(cart).map(([name,qty])=>{
+let p=items.find(x=>x[0]===name),sum=p[2]*qty;total+=sum;
+return `<div class="cartitem"><div><b>${name}</b><br>₹${p[2]} × ${qty}<div class="qty"><button onclick="change('${name}',-1)">−</button><button onclick="change('${name}',1)">+</button></div></div><b>₹${sum}</b></div>`;
+}).join("")||"Your basket is empty";
+document.getElementById("total").textContent="Total: ₹"+total;
 }
-function showCart(){
-document.getElementById('cartitems').innerHTML=cart.length?
-cart.map(p=>p.name+' — ₹'+p.price).join('<br>'):'Your cart is empty';
-document.getElementById('total').innerText='Total: ₹'+cart.reduce((s,p)=>s+p.price,0);
-}
-function addProduct(){
-let name=document.getElementById('newname').value.trim();
-let price=Number(document.getElementById('newprice').value);
-let category=document.getElementById('newcategory').value;
-if(!name||price<=0){alert('Enter a product name and valid price');return;}
-products.push({id:Date.now(),name,price,category});
-render();
-alert('Product added to this browser session');
-}
-render();
+function change(n,d){cart[n]+=d;if(cart[n]<=0)delete cart[n];update()}
+function openCart(){document.getElementById("drawer").classList.add("open")}
+function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function showCheckout(){if(!Object.keys(cart).length){alert("Add products first");return}closeCart();document.getElementById("checkoutModal").classList.add("open")}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+document.getElementById("orderForm").addEventListener("submit",e=>{
+e.preventDefault();
+let name=document.getElementById("customer").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+let lines=Object.entries(cart).map(([n,q])=>{let p=items.find(x=>x[0]===n);return `${n} x ${q} = ₹${p[2]*q}`}).join("\n");
+let total=Object.entries(cart).reduce((a,[n,q])=>a+items.find(x=>x[0]===n)[2]*q,0);
+let shopNumber="91XXXXXXXXXX";
+let message=`GROVIA ORDER\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n${lines}\nTotal: ₹${total}`;
+if(shopNumber.includes("X")){alert("Please add the shopkeeper WhatsApp number in the code first.");return}
+window.open("https://wa.me/"+shopNumber+"?text="+encodeURIComponent(message),"_blank");
+});
+renderCategories();render();update();
 </script>
 </body>
 </html>
