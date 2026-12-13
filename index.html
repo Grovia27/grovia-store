@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROVIA | Everyday Essentials</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf0;color:#183c2d}
+header{background:#174d36;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{padding:75px 8%;background:linear-gradient(110deg,#e4efdf,#fff3d4);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:48px;margin-bottom:10px}
+.hero p{font-size:18px}
+button{background:#174d36;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer}
+button:hover{background:#28734d}
+section{padding:35px 6%}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+.category,.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #00000012;text-align:center}
+.card img{width:100%;height:130px;object-fit:contain}
+.card h3{font-size:16px}
+.price{font-weight:bold;color:#174d36}
+input,select{padding:12px;border:1px solid #ccc;border-radius:7px;margin:5px;max-width:100%}
+footer{background:#174d36;color:white;text-align:center;padding:30px}
+#admin{display:none;background:#edf5ed;padding:25px}
+#cart{background:#fff3d4;padding:15px;margin:20px 6%;border-radius:10px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌿 GROVIA</div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shop">Shop</a>
+<a href="#cart">Cart 🛒</a>
+<a href="#admin">Shopkeeper</a>
+</nav>
+</header>
+
+<div class="hero">
+<div>
+<h1>Freshness at<br>Your Fingertips</h1>
+<p>Your Everyday Essentials, Reimagined.</p>
+<p>Discover groceries, pulses, spices and daily essentials.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">Shop Now →</button>
+</div>
+<div style="font-size:110px">🛒🥬</div>
+</div>
+
+<section id="categories">
+<h2>Shop by Category</h2>
+<div class="categories">
+<div class="category">🌾<h3>Sugar & Grains</h3></div>
+<div class="category">🥜<h3>Pulses & Lentils</h3></div>
+<div class="category">🍚<h3>Ready Mix Powders</h3></div>
+<div class="category">🥨<h3>Papads</h3></div>
+<div class="category">🪥<h3>Personal Care</h3></div>
+</div>
+</section>
+
+<section id="shop">
+<h2>Explore Our Products</h2>
+<input id="search" placeholder="Search groceries..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="">All Categories</option>
+<option>Sugar & Grains</option>
+<option>Pulses & Lentils</option>
+<option>Ready Mix Powders</option>
+<option>Papads</option>
+<option>Personal Care</option>
+</select>
+<div class="products" id="products"></div>
+</section>
+
+<div id="cart">
+<h2>🛒 Your Shopping Cart</h2>
+<div id="cartitems">Your cart is empty</div>
+<h3 id="total">Total: ₹0</h3>
+<button onclick="alert('Checkout will be enabled after backend integration')">Proceed to Checkout</button>
+</div>
+
+<section>
+<h2>3D Shopping Experience</h2>
+<p>Explore interactive product viewing as our 3D collection grows.</p>
+<p>✨ 3D product experiences coming soon!</p>
+</section>
+
+<section>
+<h2>Smart Product Scanner</h2>
+<p>Scan product barcodes to find products quickly.</p>
+<button onclick="alert('Camera scanning will be enabled in the next development phase')">📷 Scan Product</button>
+</section>
+
+<section id="admin">
+<h2>🏪 GROVIA Shopkeeper Dashboard</h2>
+<p>Manage your grocery catalogue.</p>
+<input id="newname" placeholder="Product name">
+<input id="newprice" type="number" placeholder="Price in ₹">
+<select id="newcategory">
+<option>Sugar & Grains</option>
+<option>Pulses & Lentils</option>
+<option>Ready Mix Powders</option>
+<option>Papads</option>
+<option>Personal Care</option>
+</select>
+<button onclick="addProduct()">Add Product</button>
+<p>Note: This is a demonstration dashboard. Secure shopkeeper authentication and shared database synchronization will be added later.</p>
+</section>
+
+<footer>
+<h2>🌿 GROVIA</h2>
+<p>Your Everyday Essentials, Reimagined.</p>
+<p>© 2026 GROVIA. All Rights Reserved.</p>
+</footer>
+
+<script>
+const initial=[
+["Sugar","Sugar & Grains"],["Jaggery","Sugar & Grains"],
+["Maida","Sugar & Grains"],["Rava","Sugar & Grains"],
+["Bansi Rava","Sugar & Grains"],["Shavige","Sugar & Grains"],
+["Avalakki Thick","Sugar & Grains"],
+["Bengal Gram (Kadle)","Pulses & Lentils"],
+["Peanut","Pulses & Lentils"],["Chana Dal","Pulses & Lentils"],
+["Chana","Pulses & Lentils"],["Moong Dal","Pulses & Lentils"],
+["Moong","Pulses & Lentils"],["Toor Dal","Pulses & Lentils"],
+["Urad Dal (Uddina Bele)","Pulses & Lentils"],
+["Black Gram (Uddina Kalu)","Pulses & Lentils"],
+["Masoor Dal","Pulses & Lentils"],["Green Pea","Pulses & Lentils"],
+["White Chana (Kabul Chana)","Pulses & Lentils"],
+["Puliogare Powder","Ready Mix Powders"],
+["Vangi Bhath Masala","Ready Mix Powders"],
+["Bisibele Bhath Masala","Ready Mix Powders"],
+["Lemon Rice Powder","Ready Mix Powders"],
+["Hullikal Happala","Papads"],
+["Uddinakal Happala","Papads"],["Rice Papad","Papads"],
+["Colgate Brush","Personal Care"],
+["Colgate Toothpaste","Personal Care"],
+["Colgate Powder","Personal Care"],
+["Colgate Soft Brush","Personal Care"],
+["Dabur Red Toothpaste","Personal Care"],
+["Dant Kanti Toothpaste","Personal Care"],
+["Sensodyne Toothpaste","Personal Care"]
+];
+
+let products=initial.map((p,i)=>({
+id:i,name:p[0],category:p[1],price:0
+}));
+let cart=[];
+
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let f=document.getElementById('filter').value;
+document.getElementById('products').innerHTML=products
+.filter(p=>p.name.toLowerCase().includes(q)&&(!f||p.category===f))
+.map(p=>`<div class="card">
+<div style="font-size:65px">🛍️</div>
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<p class="price">${p.price? '₹'+p.price:'Price to be updated'}</p>
+<button onclick="addCart(${p.id})">Add to Cart</button>
+</div>`).join('');
+}
+function addCart(id){
+let p=products.find(x=>x.id===id);
+cart.push(p);
+showCart();
+}
+function showCart(){
+document.getElementById('cartitems').innerHTML=cart.length?
+cart.map(p=>p.name+' — ₹'+p.price).join('<br>'):'Your cart is empty';
+document.getElementById('total').innerText='Total: ₹'+cart.reduce((s,p)=>s+p.price,0);
+}
+function addProduct(){
+let name=document.getElementById('newname').value.trim();
+let price=Number(document.getElementById('newprice').value);
+let category=document.getElementById('newcategory').value;
+if(!name||price<=0){alert('Enter a product name and valid price');return;}
+products.push({id:Date.now(),name,price,category});
+render();
+alert('Product added to this browser session');
+}
+render();
+</script>
+</body>
+</html>
